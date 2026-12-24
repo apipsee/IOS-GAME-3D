@@ -12,7 +12,7 @@ final class FlightGame: ObservableObject {
     }
 
     struct RadarContact: Identifiable {
-        enum Kind { case planet, crystal, asteroid }
+        enum Kind: Hashable { case planet, crystal, asteroid }
         let id = UUID()
         let x: Float
         let y: Float
