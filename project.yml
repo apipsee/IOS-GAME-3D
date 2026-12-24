@@ -79,7 +79,7 @@ schemes:
       config: Debug
     test:
       targets:
-        OrbitOdysseyTests: all
+        - OrbitOdysseyTests
     profile:
       config: Release
     analyze:
@@ -93,4 +93,4 @@ schemes:
         OrbitOdyssey: all
     test:
       targets:
-        OrbitOdysseyTests: all
+        - OrbitOdysseyTests
