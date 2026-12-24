@@ -21,7 +21,7 @@ final class AsteroidBelt {
             asteroid.position = [cos(angle) * radius, (random() - 0.5) * 30, sin(angle) * radius]
             let size = 0.45 + random() * 1.55
             asteroid.scale = [size * (0.8 + random() * 0.5), size * (0.7 + random() * 0.5), size]
-            asteroid.orientation = simd_quatf(randomUnit() * .pi * 2, axis: [random() - 0.5, random() - 0.5, random() - 0.5])
+            asteroid.orientation = simd_quatf(angle: randomUnit() * .pi * 2, axis: [random() - 0.5, random() - 0.5, random() - 0.5])
             root.addChild(asteroid)
             asteroids.append(asteroid)
         }
@@ -31,10 +31,10 @@ final class AsteroidBelt {
         root.orientation = root.orientation * simd_quatf(angle: dt * 0.003, axis: [0, 1, 0])
     }
 
-    private mutating func random() -> Float {
+    private func random() -> Float {
         seed = seed &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
         return Float(seed >> 40) / Float(1 << 24)
     }
 
-    private mutating func randomUnit() -> Float { random() * 2 - 1 }
+    private func randomUnit() -> Float { random() * 2 - 1 }
 }

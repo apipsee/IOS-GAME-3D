@@ -1,4 +1,5 @@
 import RealityKit
+import UIKit
 import simd
 
 /// A low-draw-call procedural sky: shared sphere geometry, unlit materials,
