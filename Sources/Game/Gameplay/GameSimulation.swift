@@ -27,7 +27,7 @@ final class GameSimulation {
         hitTimes.removeAll()
         crystals.reset()
         game.updateScan(target: nil, progress: 0)
-        game.radarContacts = []
+        game.updateRadarContacts([])
     }
 
     func update(deltaTime dt: Float, boosting: Bool, speed: Float) {
@@ -100,7 +100,7 @@ final class GameSimulation {
         }
         if scannedTarget != target.definition.id { scanTime = 0 }
         scannedTarget = target.definition.id
-        scanTime += deltaTime * (target.surfaceDistance < 45 ? 1 : 0.55)
+        scanTime += dt * (target.surfaceDistance < 45 ? 1 : 0.55)
         let progress = min(1, scanTime / 1.6)
         game.updateScan(target: target.definition.id, progress: progress)
         if progress >= 1 { game.discover(target.definition.id) }
@@ -130,6 +130,6 @@ final class GameSimulation {
         for asteroid in scene.world.asteroids.asteroids {
             append(asteroid.position(relativeTo: scene.root), kind: .asteroid)
         }
-        game.radarContacts = contacts.sorted { $0.distance < $1.distance }.prefix(20).map(\.contact)
+        game.updateRadarContacts(contacts.sorted { $0.distance < $1.distance }.prefix(20).map(\.contact))
     }
 }

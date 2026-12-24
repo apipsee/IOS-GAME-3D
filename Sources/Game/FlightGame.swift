@@ -112,6 +112,10 @@ final class FlightGame: ObservableObject {
         scanProgress = max(0, min(1, progress))
     }
 
+    func updateRadarContacts(_ contacts: [RadarContact]) {
+        radarContacts = contacts
+    }
+
     func dismissPlanetInfo() { planetInfo = nil }
 
     func showMessage(_ text: String) {
