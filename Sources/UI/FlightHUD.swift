@@ -168,7 +168,7 @@ private struct RadarView: View {
     let contacts: [FlightGame.RadarContact.Kind: [FlightGame.RadarContact]] = [:]
 
     init(contacts: [FlightGame.RadarContact]) {
-        self.contacts = Dictionary(grouping: contacts, by: \\.kind)
+        self.contacts = Dictionary(grouping: contacts, by: \.kind)
     }
 
     var body: some View {
