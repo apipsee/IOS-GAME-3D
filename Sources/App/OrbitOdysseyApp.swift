@@ -4,10 +4,15 @@ import SwiftUI
 struct OrbitOdysseyApp: App {
     @StateObject private var game = FlightGame()
     @StateObject private var progress = ProgressStore()
+    private let isRunningTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
 
     var body: some Scene {
         WindowGroup {
-            GameRootView(game: game, progress: progress)
+            if isRunningTests {
+                Color.black
+            } else {
+                GameRootView(game: game, progress: progress)
+            }
         }
     }
 }
