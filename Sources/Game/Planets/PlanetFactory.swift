@@ -43,7 +43,8 @@ enum PlanetFactory {
             let ringMaterial = SimpleMaterial(color: UIColor(red: 0.64, green: 0.78, blue: 0.9, alpha: 0.36), roughness: 0.9, isMetallic: false)
             for index in 0..<3 {
                 let ringRadius = definition.radius * (1.45 + Float(index) * 0.2)
-                let ring = ModelEntity(mesh: .generateTorus(radius: ringRadius, tubeRadius: 0.22, radialSegments: 48), materials: [ringMaterial])
+                let ring = ModelEntity(mesh: .generateSphere(radius: 1), materials: [ringMaterial])
+                ring.scale = [ringRadius, 0.12, ringRadius]
                 ring.orientation = simd_quatf(angle: .pi / 2, axis: [1, 0, 0])
                 root.addChild(ring)
             }
