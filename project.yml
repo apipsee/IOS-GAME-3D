@@ -1,0 +1,96 @@
+name: OrbitOdyssey
+options:
+  bundleIdPrefix: id.apipsee
+  deploymentTarget:
+    iOS: '18.0'
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    IPHONEOS_DEPLOYMENT_TARGET: '18.0'
+    TARGETED_DEVICE_FAMILY: '1,2'
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ''
+
+targets:
+  OrbitOdyssey:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    resources:
+      - path: Assets.xcassets
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: Orbit Odyssey
+        CFBundleName: Orbit Odyssey
+        CFBundleIdentifier: id.apipsee.orbitodyssey
+        CFBundleShortVersionString: '1.0.0'
+        CFBundleVersion: '1'
+        CFBundlePackageType: APPL
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: id.apipsee.orbitodyssey
+        MARKETING_VERSION: '1.0.0'
+        CURRENT_PROJECT_VERSION: '1'
+        SWIFT_VERSION: '5.0'
+        IPHONEOS_DEPLOYMENT_TARGET: '18.0'
+        TARGETED_DEVICE_FAMILY: '1,2'
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Generated/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_MACCATALYST: NO
+        ENABLE_PREVIEWS: YES
+
+  OrbitOdysseyTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: OrbitOdyssey
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: id.apipsee.orbitodyssey.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: '5.0'
+        IPHONEOS_DEPLOYMENT_TARGET: '18.0'
+
+schemes:
+  OrbitOdyssey:
+    build:
+      targets:
+        OrbitOdyssey: all
+    run:
+      config: Debug
+    test:
+      targets:
+        OrbitOdysseyTests: all
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+  OrbitOdysseyTests:
+    build:
+      targets:
+        OrbitOdyssey: all
+    test:
+      targets:
+        OrbitOdysseyTests: all
