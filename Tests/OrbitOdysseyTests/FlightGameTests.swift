@@ -24,6 +24,19 @@ final class FlightGameTests: XCTestCase {
         XCTAssertEqual(game.discoveredPlanets, [.ember])
     }
 
+    func testScanProgressClampsAndFuelPickupScores() {
+        let game = FlightGame()
+        game.start()
+        game.updateScan(target: .tides, progress: -1)
+        XCTAssertEqual(game.scanProgress, 0)
+        game.updateScan(target: .tides, progress: 3)
+        XCTAssertEqual(game.scanProgress, 1)
+        game.addFuel(22)
+        XCTAssertEqual(game.crystals, 1)
+        XCTAssertEqual(game.score, 50)
+        XCTAssertEqual(game.flightTime, 0)
+    }
+
     func testFuelCollisionClampAndPause() {
         let game = FlightGame()
         game.start()

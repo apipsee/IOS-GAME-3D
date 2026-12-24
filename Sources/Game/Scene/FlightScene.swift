@@ -7,6 +7,8 @@ final class FlightScene {
     let ship: Entity
     let camera = ShipFactory.makeCamera()
     let world = SpaceWorld()
+    let engineEffects = EngineEffects()
+    private(set) var currentSpeed: Float = 0
     private(set) var yaw: Float = 0
     private(set) var pitch: Float = 0
     private(set) var distanceTravelled: Float = 0
@@ -15,6 +17,7 @@ final class FlightScene {
         ship = ShipFactory.makeEntity()
         root.addChild(ship)
         ship.addChild(camera)
+        ship.addChild(engineEffects.root)
         root.name = "flight_world"
         root.addChild(world.root)
         reset()
@@ -36,6 +39,7 @@ final class FlightScene {
         let forward = ship.orientation.act([0, 0, -1])
         let baseSpeed: Float = 6 + throttle * 58
         let speed = baseSpeed * (boosting ? 1.85 : 1)
+        currentSpeed = speed
         ship.position += forward * speed * dt
         distanceTravelled += speed * dt
 
@@ -48,12 +52,14 @@ final class FlightScene {
                 engine.scale = [0.15 * flicker, 0.15 * flicker, 0.42 * flicker]
             }
         }
+        engineEffects.update(deltaTime: dt, boosting: boosting, throttle: throttle)
     }
 
     func reset() {
         yaw = 0
         pitch = 0
         distanceTravelled = 0
+        currentSpeed = 0
         ship.position = [0, 0, 30]
         ship.orientation = simd_quatf(angle: 0, axis: [0, 1, 0])
     }

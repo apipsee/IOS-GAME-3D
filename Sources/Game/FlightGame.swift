@@ -26,6 +26,8 @@ final class FlightGame: ObservableObject {
     @Published private(set) var speed: Float = 0
     @Published private(set) var score: Int = 0
     @Published private(set) var crystals: Int = 0
+    @Published private(set) var flightTime: Float = 0
+    @Published private(set) var planetInfo: PlanetID?
     @Published private(set) var discoveredPlanets: [PlanetID] = []
     @Published private(set) var scanTarget: PlanetID?
     @Published private(set) var scanProgress: Float = 0
@@ -40,6 +42,10 @@ final class FlightGame: ObservableObject {
         shield = 100
         score = 0
         crystals = 0
+        flightTime = 0
+        planetInfo = nil
+        discoveredPlanets = []
+        throttle = 0.35
         scanProgress = 0
         scanTarget = nil
         radarContacts = []
@@ -75,6 +81,7 @@ final class FlightGame: ObservableObject {
 
     func update(deltaTime dt: Float, boosting: Bool) {
         guard phase == .playing else { return }
+        flightTime += dt
         let drain = (0.65 + throttle * 1.15 + (boosting ? 2.1 : 0)) * dt
         fuel = max(0, fuel - drain)
         if fuel <= 0 { endRun() }
@@ -95,13 +102,17 @@ final class FlightGame: ObservableObject {
         guard !discoveredPlanets.contains(planet) else { return }
         discoveredPlanets.append(planet)
         score += points
-        showMessage("PLANET BARU: \(planet.rawValue.uppercased())  +\(points)")
+        planetInfo = planet
+        let name = PlanetDefinition.all.first { $0.id == planet }?.name ?? planet.rawValue.capitalized
+        showMessage("PLANET BARU: \(name.uppercased())  +\(points)")
     }
 
     func updateScan(target: PlanetID?, progress: Float) {
         scanTarget = target
         scanProgress = max(0, min(1, progress))
     }
+
+    func dismissPlanetInfo() { planetInfo = nil }
 
     func showMessage(_ text: String) {
         messageTask?.cancel()

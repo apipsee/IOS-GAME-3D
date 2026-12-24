@@ -30,7 +30,13 @@ struct FlightSceneView: UIViewRepresentable {
         private weak var arView: ARView?
         private var displayLink: CADisplayLink?
         private var scene: FlightScene?
+        private var simulation: GameSimulation?
+        private var lastPhase: FlightGame.Phase?
         private var game: FlightGame?
+        private let audio = ProceduralAudio()
+        private var lastCrystals = 0
+        private var lastShield: Float = 100
+        private var lastDiscoveries = 0
         private var lastTime: CFTimeInterval = 0
         var direction = CGPoint.zero
         var boosting = false
@@ -42,6 +48,12 @@ struct FlightSceneView: UIViewRepresentable {
             let flightScene = FlightScene()
             flightScene.reset()
             scene = flightScene
+            simulation = GameSimulation(scene: flightScene, game: game)
+            lastPhase = game.phase
+            lastCrystals = game.crystals
+            lastShield = game.shield
+            lastDiscoveries = game.discoveredPlanets.count
+            audio.start()
             let anchor = AnchorEntity()
             anchor.addChild(flightScene.root)
             view.scene.anchors.append(anchor)
@@ -54,18 +66,32 @@ struct FlightSceneView: UIViewRepresentable {
             guard let flightScene = scene, let game, link.timestamp > 0 else { return }
             let dt = lastTime == 0 ? 1.0 / 60.0 : min(0.05, Float(link.timestamp - lastTime))
             lastTime = link.timestamp
+            if let simulation, lastPhase != game.phase {
+                if game.phase == .playing, lastPhase == .menu || lastPhase == .gameOver {
+                    flightScene.reset()
+                    simulation.reset()
+                    lastCrystals = game.crystals
+                    lastShield = game.shield
+                    lastDiscoveries = game.discoveredPlanets.count
+                }
+                lastPhase = game.phase
+            }
+            audio.update(throttle: throttle, boosting: boosting && game.phase == .playing, playing: game.phase == .playing)
             guard game.phase == .playing else { return }
             let activeBoost = boosting && game.fuel > 0
-            game.isBoosting = activeBoost
             flightScene.update(dt: dt, direction: direction, throttle: throttle, boosting: activeBoost)
-            game.setSpeed((6 + throttle * 58) * (activeBoost ? 1.85 : 1))
-            game.update(deltaTime: dt, boosting: activeBoost)
+            game.setSpeed(flightScene.currentSpeed)
+            simulation?.update(deltaTime: dt, boosting: activeBoost, speed: flightScene.currentSpeed)
+            if game.crystals > lastCrystals { audio.playPickup(); lastCrystals = game.crystals }
+            if game.shield < lastShield { audio.playHit(); lastShield = game.shield }
+            if game.discoveredPlanets.count > lastDiscoveries { audio.playScan(); lastDiscoveries = game.discoveredPlanets.count }
         }
 
         func stop() {
             displayLink?.invalidate()
             displayLink = nil
             scene = nil
+            simulation = nil
             game = nil
             arView = nil
         }
