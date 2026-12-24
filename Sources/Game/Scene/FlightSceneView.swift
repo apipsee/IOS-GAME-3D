@@ -51,7 +51,7 @@ struct FlightSceneView: UIViewRepresentable {
         }
 
         @objc private func tick(_ link: CADisplayLink) {
-            guard let flightScene, let game, link.timestamp > 0 else { return }
+            guard let flightScene = scene, let game, link.timestamp > 0 else { return }
             let dt = lastTime == 0 ? 1.0 / 60.0 : min(0.05, Float(link.timestamp - lastTime))
             lastTime = link.timestamp
             guard game.phase == .playing else { return }
