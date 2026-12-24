@@ -69,6 +69,10 @@ final class FlightGame: ObservableObject {
         phase = .gameOver
     }
 
+    func setSpeed(_ value: Float) {
+        speed = value
+    }
+
     func update(deltaTime dt: Float, boosting: Bool) {
         guard phase == .playing else { return }
         let drain = (0.65 + throttle * 1.15 + (boosting ? 2.1 : 0)) * dt

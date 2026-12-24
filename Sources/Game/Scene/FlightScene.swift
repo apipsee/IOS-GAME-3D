@@ -51,6 +51,6 @@ final class FlightScene {
         pitch = 0
         distanceTravelled = 0
         ship.position = [0, 0, 30]
-        ship.orientation = .identity
+        ship.orientation = simd_quatf(angle: 0, axis: [0, 1, 0])
     }
 }

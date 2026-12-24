@@ -7,9 +7,8 @@ struct FlightSceneView: UIViewRepresentable {
     @Binding var boosting: Bool
 
     func makeUIView(context: Context) -> ARView {
-        let view = ARView(frame: .zero, cameraMode: .nonAR)
+        let view = ARView(frame: .zero, cameraMode: .nonAR, automaticallyConfigureSession: false)
         view.backgroundColor = .black
-        view.scene.background = .color(.black)
         context.coordinator.attach(to: view, game: game)
         return view
     }
@@ -43,9 +42,11 @@ struct FlightSceneView: UIViewRepresentable {
             let flightScene = FlightScene()
             flightScene.reset()
             scene = flightScene
-            view.scene.addAnchor(AnchorEntity(world: flightScene.root))
+            let anchor = AnchorEntity()
+            anchor.addChild(flightScene.root)
+            view.scene.anchors.append(anchor)
             displayLink = CADisplayLink(target: self, selector: #selector(tick))
-            displayLink?.preferredFrameRateRange = 60...120
+            displayLink?.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)
             displayLink?.add(to: .main, forMode: .common)
         }
 
@@ -57,7 +58,7 @@ struct FlightSceneView: UIViewRepresentable {
             let activeBoost = boosting && game.fuel > 0
             game.isBoosting = activeBoost
             flightScene.update(dt: dt, direction: direction, throttle: throttle, boosting: activeBoost)
-            game.speed = (6 + throttle * 58) * (activeBoost ? 1.85 : 1)
+            game.setSpeed((6 + throttle * 58) * (activeBoost ? 1.85 : 1))
             game.update(deltaTime: dt, boosting: activeBoost)
         }
 

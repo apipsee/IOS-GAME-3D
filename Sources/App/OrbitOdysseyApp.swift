@@ -1,5 +1,4 @@
 import SwiftUI
-import RealityKit
 
 @main
 struct OrbitOdysseyApp: App {

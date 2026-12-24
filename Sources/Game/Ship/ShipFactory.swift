@@ -1,5 +1,5 @@
 import RealityKit
-import simd
+import UIKit
 
 /// Primitive-only ship. Replace `makeEntity()` with an USDZ model without touching controls or gameplay.
 enum ShipFactory {
@@ -7,21 +7,21 @@ enum ShipFactory {
         let root = Entity()
         root.name = "player_ship"
 
-        let hullMaterial = SimpleMaterial(color: .init(white: 0.82, alpha: 1), roughness: 0.28, metallic: 0.8)
-        let darkMaterial = SimpleMaterial(color: .init(white: 0.12, alpha: 1), roughness: 0.42, metallic: 0.7)
-        let accentMaterial = SimpleMaterial(color: UIColor(red: 0.08, green: 0.8, blue: 1, alpha: 1), roughness: 0.2, metallic: 0.35)
+        let hullMaterial = SimpleMaterial(color: .init(white: 0.82, alpha: 1), roughness: 0.28, isMetallic: true)
+        let darkMaterial = SimpleMaterial(color: .init(white: 0.12, alpha: 1), roughness: 0.42, isMetallic: true)
+        let accentMaterial = SimpleMaterial(color: UIColor(red: 0.08, green: 0.8, blue: 1, alpha: 1), roughness: 0.2, isMetallic: false)
         let glowMaterial = SimpleMaterial(color: UIColor(red: 0.1, green: 0.9, blue: 1, alpha: 1))
 
-        let fuselage = ModelEntity(mesh: .generateSphere(radius: 1, radialSegments: 24), materials: [hullMaterial])
+        let fuselage = ModelEntity(mesh: .generateSphere(radius: 1), materials: [hullMaterial])
         fuselage.scale = [0.55, 0.42, 1.65]
         root.addChild(fuselage)
 
-        let nose = ModelEntity(mesh: .generateSphere(radius: 1, radialSegments: 20), materials: [hullMaterial])
+        let nose = ModelEntity(mesh: .generateSphere(radius: 1), materials: [hullMaterial])
         nose.scale = [0.4, 0.3, 0.72]
         nose.position = [0, 0, -1.45]
         root.addChild(nose)
 
-        let canopy = ModelEntity(mesh: .generateSphere(radius: 1, radialSegments: 20), materials: [darkMaterial])
+        let canopy = ModelEntity(mesh: .generateSphere(radius: 1), materials: [darkMaterial])
         canopy.scale = [0.33, 0.22, 0.7]
         canopy.position = [0, 0.34, -0.25]
         root.addChild(canopy)
@@ -36,12 +36,12 @@ enum ShipFactory {
             stripe.position = [side * 1.65, -0.025, 0.24]
             root.addChild(stripe)
 
-            let engine = ModelEntity(mesh: .generateSphere(radius: 1, radialSegments: 16), materials: [darkMaterial])
+            let engine = ModelEntity(mesh: .generateSphere(radius: 1), materials: [darkMaterial])
             engine.scale = [0.25, 0.25, 0.58]
             engine.position = [side * 0.65, -0.08, 1.18]
             root.addChild(engine)
 
-            let exhaust = ModelEntity(mesh: .generateSphere(radius: 1, radialSegments: 12), materials: [glowMaterial])
+            let exhaust = ModelEntity(mesh: .generateSphere(radius: 1), materials: [glowMaterial])
             exhaust.scale = [0.15, 0.15, 0.42]
             exhaust.position = [side * 0.65, -0.08, 1.65]
             exhaust.name = side < 0 ? "engine_left" : "engine_right"
