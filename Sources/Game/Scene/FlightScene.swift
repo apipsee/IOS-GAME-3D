@@ -6,6 +6,7 @@ final class FlightScene {
     let root = Entity()
     let ship: Entity
     let camera = ShipFactory.makeCamera()
+    let world = SpaceWorld()
     private(set) var yaw: Float = 0
     private(set) var pitch: Float = 0
     private(set) var distanceTravelled: Float = 0
@@ -15,9 +16,12 @@ final class FlightScene {
         root.addChild(ship)
         ship.addChild(camera)
         root.name = "flight_world"
+        root.addChild(world.root)
+        reset()
     }
 
     func update(dt: Float, direction: CGPoint, throttle: Float, boosting: Bool) {
+        world.update(deltaTime: dt)
         let deadZone: CGFloat = 0.06
         let x = abs(direction.x) < deadZone ? 0 : direction.x
         let y = abs(direction.y) < deadZone ? 0 : direction.y

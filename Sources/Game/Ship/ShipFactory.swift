@@ -4,6 +4,10 @@ import UIKit
 /// Primitive-only ship. Replace `makeEntity()` with an USDZ model without touching controls or gameplay.
 enum ShipFactory {
     static func makeEntity() -> Entity {
+        ModelCatalog.loadOrProcedural("ship") { makeProceduralEntity() }
+    }
+
+    private static func makeProceduralEntity() -> Entity {
         let root = Entity()
         root.name = "player_ship"
 
